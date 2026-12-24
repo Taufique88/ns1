@@ -1,0 +1,50 @@
+[
+  {
+    "title": "500 sq ft Residential Plot",
+    "type": "Plot",
+    "location": "Bhopal",
+    "price": "8,00,000",
+    "size": "500 sq ft",
+    "image": "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    "title": "3BHK Independent House",
+    "type": "House",
+    "location": "Jabalpur",
+    "price": "45,00,000",
+    "size": "1800 sq ft",
+    "image": "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    "title": "2BHK Premium Flat",
+    "type": "Flat",
+    "location": "Indore",
+    "price": "32,00,000",
+    "size": "1050 sq ft",
+    "image": "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    "title": "1200 sq ft Commercial Plot",
+    "type": "Plot",
+    "location": "Bhopal",
+    "price": "25,00,000",
+    "size": "1200 sq ft",
+    "image": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    "title": "4BHK Luxury Villa",
+    "type": "House",
+    "location": "Indore",
+    "price": "85,00,000",
+    "size": "3200 sq ft",
+    "image": "https://images.unsplash.com/photo-1613977257363-707ba9348227?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    "title": "3BHK Modern Flat",
+    "type": "Flat",
+    "location": "Bhopal",
+    "price": "48,00,000",
+    "size": "1500 sq ft",
+    "image": "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80"
+  }
+]

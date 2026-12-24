@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101d2d">
+  <title>Property Studio | NS Infrastructure</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark">NS</span>
+        <span><strong>NS Infrastructure</strong><small>PROPERTY STUDIO</small></span>
+      </a>
+      <div class="side-label">WORKSPACE</div>
+      <a class="side-link active" href="#dashboard"><span>▦</span> Dashboard</a>
+      <a class="side-link" href="#properties"><span>⌂</span> Properties</a>
+      <a class="side-link" href="../index.html"><span>↗</span> View website</a>
+      <div class="sidebar-note">
+        <span class="note-icon">✦</span>
+        <strong>Your properties,<br>beautifully managed.</strong>
+        <p>Keep listings accurate and your clients inspired.</p>
+      </div>
+      <div class="sidebar-bottom">
+        <span class="status-dot"></span>
+        <span id="connectionLabel">Checking connection</span>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="mobile-brand"><span class="brand-mark">NS</span><strong>Property Studio</strong></div>
+        <div class="crumb">Workspace <span>/</span> Dashboard</div>
+        <div class="account">
+          <div class="account-copy"><strong id="accountName">Admin workspace</strong><small>PROPERTY ADMIN</small></div>
+          <div class="account-avatar">NS</div>
+          <button type="button" class="button button-quiet" id="signOutButton" hidden>Sign out</button>
+        </div>
+      </header>
+
+      <section class="page-heading" id="dashboard">
+        <div>
+          <p class="eyebrow">PROPERTY MANAGEMENT</p>
+          <h1>Good business starts with <em>clarity.</em></h1>
+          <p class="heading-copy">Manage your listings and keep your property portfolio up to date.</p>
+        </div>
+        <a class="button button-dark" href="#properties">Explore listings <span>↓</span></a>
+      </section>
+
+      <div class="notice notice-info" id="setupNotice" role="status" hidden></div>
+      <div class="notice notice-error" id="authError" role="alert" hidden></div>
+
+      <section class="login-layout" id="loginView">
+        <div class="login-intro">
+          <span class="login-kicker">PRIVATE WORKSPACE</span>
+          <h2>Welcome back.<br><em>Your next move starts here.</em></h2>
+          <p>Sign in with the administrator account for this Firebase project to securely manage your listings.</p>
+          <div class="login-trust"><span>✓</span> Secure administrator access <span class="trust-divider">·</span> Private to your team</div>
+        </div>
+        <form class="login-card" id="loginForm">
+          <div class="card-icon">✦</div>
+          <h2>Sign in</h2>
+          <p>Use your administrator email and password.</p>
+          <label for="loginEmail">Email address</label>
+          <input id="loginEmail" name="email" type="email" autocomplete="username" placeholder="you@company.com" required>
+          <label for="loginPassword">Password</label>
+          <input id="loginPassword" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required>
+          <button class="button button-gold button-full" id="loginButton" type="submit">Continue to dashboard <span>→</span></button>
+          <small class="login-footnote">Admin accounts are created in Firebase Authentication.</small>
+        </form>
+      </section>
+
+      <section class="dashboard" id="dashboardView" hidden>
+        <div class="stats-grid">
+          <article class="stat-card stat-primary">
+            <span class="stat-label">TOTAL LISTINGS</span>
+            <strong id="totalCount">0</strong>
+            <span class="stat-foot">Properties in your portfolio</span>
+            <span class="stat-mark">⌂</span>
+          </article>
+          <article class="stat-card">
+            <span class="stat-label">AVAILABLE</span>
+            <strong id="availableCount">0</strong>
+            <span class="stat-foot">Ready for new enquiries</span>
+            <span class="stat-mark">✓</span>
+          </article>
+          <article class="stat-card">
+            <span class="stat-label">PROPERTY TYPES</span>
+            <strong id="typeCount">0</strong>
+            <span class="stat-foot">Plots, houses and flats</span>
+            <span class="stat-mark">◇</span>
+          </article>
+        </div>
+
+        <section class="listing-panel" id="properties">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">YOUR PORTFOLIO</p>
+              <h2>Property listings</h2>
+              <p class="panel-copy">Create, update or remove a listing. Changes sync to the website through Firebase.</p>
+            </div>
+            <button type="button" class="button button-dark" id="addPropertyButton">＋ Add property</button>
+          </div>
+          <div class="property-filters" id="propertyFilters" aria-label="Filter listings by property type">
+            <button type="button" class="filter-chip active" data-filter-type="all">All <span id="filterCountAll">0</span></button>
+            <button type="button" class="filter-chip" data-filter-type="Plot">Plots <span id="filterCountPlot">0</span></button>
+            <button type="button" class="filter-chip" data-filter-type="House">Houses <span id="filterCountHouse">0</span></button>
+            <button type="button" class="filter-chip" data-filter-type="Flat">Flats <span id="filterCountFlat">0</span></button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>PROPERTY</th><th>TYPE</th><th>LOCATION</th><th>PRICE</th><th>STATUS</th><th>ACTIONS</th></tr>
+              </thead>
+              <tbody id="propertyRows"></tbody>
+            </table>
+          </div>
+          <div class="empty-state empty-filter-state" id="noFilteredProperties" hidden>
+            <h3>No listings in this category yet</h3>
+            <p>Add a property and choose its type in the listing form.</p>
+            <button type="button" class="button button-gold" id="filteredAddButton">Add a property</button>
+          </div>
+          <div class="empty-state" id="emptyState" hidden>
+            <div class="empty-icon">⌂</div>
+            <h3>Your portfolio is ready</h3>
+            <p>Import the current website listings to get started, or add a new property.</p>
+            <div class="empty-actions">
+              <button type="button" class="button button-gold" id="importListingsButton">Import current listings</button>
+              <button type="button" class="button button-outline" id="emptyAddButton">Add a property</button>
+            </div>
+          </div>
+          <p class="panel-status" id="panelStatus" role="status"></p>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <dialog class="property-dialog" id="propertyDialog">
+    <form id="propertyForm" class="property-form">
+      <div class="dialog-heading">
+        <div><p class="eyebrow">LISTING DETAILS</p><h2 id="formTitle">Add property</h2></div>
+        <button type="button" class="dialog-close" id="closeDialogButton" aria-label="Close">×</button>
+      </div>
+      <div class="form-grid">
+        <label class="field field-wide">Property title<input name="title" required maxlength="120" placeholder="e.g. 3BHK Independent House"></label>
+        <label class="field">Property type<select name="type" required><option value="Plot">Plot</option><option value="House">House</option><option value="Flat">Flat</option></select></label>
+        <label class="field">Status<select name="status" required><option value="Available">Available</option><option value="Sold">Sold</option></select></label>
+        <label class="field">Location<input name="location" required maxlength="100" placeholder="City, locality"></label>
+        <label class="field">Price<input name="price" required maxlength="50" placeholder="e.g. 45,00,000"></label>
+        <label class="field">Size <span>(optional)</span><input name="size" maxlength="50" placeholder="e.g. 1800 sq ft"></label>
+        <label class="field field-wide">Add photo URL <span>(optional)</span><input name="image" type="url" placeholder="Add one photo by URL, or upload photos below"></label>
+        <div class="field field-wide photo-upload-field">
+          <label for="imageFiles">Upload property photos <span>(select multiple; JPG, PNG, WebP or GIF; up to 5 MB each)</span></label>
+          <input id="imageFiles" name="imageFiles" type="file" accept="image/jpeg,image/png,image/webp,image/gif" multiple>
+          <div class="photo-preview-grid" id="photoPreviewGrid" hidden></div>
+        </div>
+        <label class="field field-wide">Description <span>(optional)</span><textarea name="description" rows="3" maxlength="1000" placeholder="A short description of this property"></textarea></label>
+      </div>
+      <p class="form-error" id="formError" role="alert" hidden></p>
+      <div class="dialog-actions">
+        <button type="button" class="button button-outline" id="cancelDialogButton">Cancel</button>
+        <button type="submit" class="button button-gold" id="savePropertyButton">Save listing</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-storage-compat.js"></script>
+  <script src="../js/firebase-config.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

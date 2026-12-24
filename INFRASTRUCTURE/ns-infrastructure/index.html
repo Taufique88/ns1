@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>NS Infrastructure | Property Listings</title>
+  <meta name="description" content="Browse property listings from NS Infrastructure and ask about current price, availability, location and documents.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header id="siteHeader">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">
+        <span class="logo-mark">NS</span>
+        <span class="logo-text">Infrastructure</span>
+      </a>
+      <nav id="nav" aria-label="Main navigation">
+        <a href="#home" class="active">Home</a>
+        <a href="#services">Services</a>
+        <a href="properties.html">Properties</a>
+        <a href="#why">Why Us</a>
+        <a href="contact.html">Contact</a>
+        <a href="#inquiry" class="btn-nav">Get in Touch</a>
+      </nav>
+      <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-controls="nav" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="container hero-content">
+      <p class="hero-tag reveal"><span class="dot"></span> Premium Real Estate Since 2010</p>
+      <h1 class="hero-title reveal">
+        Discover Your<br>
+        <em>Perfect</em> Plot, House &amp; Flat
+      </h1>
+      <p class="hero-sub reveal">
+        Verified properties. Transparent deals. Legal clarity. Your dream address is just one inquiry away.
+      </p>
+      <div class="hero-actions reveal">
+        <a href="#inquiry" class="btn btn-gold">Send Inquiry →</a>
+        <a href="properties.html" class="btn btn-outline">Explore Properties</a>
+      </div>
+      <div class="hero-stats reveal">
+        <div class="hero-stat"><strong data-count="500">0</strong><span>Happy Clients</span></div>
+        <div class="hero-stat"><strong data-count="200">0</strong><span>Properties</span></div>
+        <div class="hero-stat"><strong data-count="15">0</strong><span>Years Trust</span></div>
+        <div class="hero-stat"><strong data-count="100">0</strong><span>% Verified</span></div>
+      </div>
+    </div>
+    </section>
+
+  <!-- LISTING REMINDER -->
+  <section class="trust-strip" id="trust">
+    <div class="container trust-notes">
+      <span>✔ RERA Registered</span>
+      <span>✔ Legal Verification</span>
+      <span>✔ Transparent Pricing</span>
+      <span>✔ Verified Listings</span>
+      <span>✔ Zero Hidden Charges</span>
+      <span>✔ Quick Registration</span>
+      <span>✔ RERA Registered</span>
+      <span>✔ Legal Verification</span>
+      <span>✔ Transparent Pricing</span>
+      <span>✔ Verified Listings</span>
+      <span>✔ Zero Hidden Charges</span>
+      <span>✔ Quick Registration</span>
+    </div>
+</section>
+
+  <!-- SERVICES -->
+  <section class="section" id="services">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">What We Offer</p>
+        <h2>Our Premium Services</h2>
+        <p class="subtitle">Pick what you need — we make property buying effortless.</p>
+      </div>
+      <div class="services-grid">
+        <a href="properties.html?type=Plot" class="service-card reveal">
+          <div class="service-icon">🏗️</div>
+          <h3>Plot</h3>
+          <p>Residential and commercial plots with clear titles and verified documentation in prime locations.</p>
+          <span class="service-link">View Plots →</span>
+        </a>
+        <a href="properties.html?type=House" class="service-card reveal">
+          <div class="service-icon">🏠</div>
+          <h3>House</h3>
+          <p>New and old houses, villas and bungalows — from cozy family homes to luxurious residences.</p>
+          <span class="service-link">View Houses →</span>
+        </a>
+        <a href="properties.html?type=Flat" class="service-card reveal">
+          <div class="service-icon">🏢</div>
+          <h3>Flat</h3>
+          <p>1BHK, 2BHK and 3BHK flats in modern buildings with all amenities and easy connectivity.</p>
+          <span class="service-link">View Flats →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED -->
+  <section class="section section-alt" id="featured">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">Handpicked For You</p>
+        <h2>Featured Properties</h2>
+        <p class="subtitle">A selection of our finest listings, ready to explore.</p>
+      </div>
+      <div id="featuredList" class="featured-grid"></div>
+      <div class="center reveal">
+        <a href="properties.html" class="btn btn-navy">View All Properties →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY US -->
+  <section class="section why-section" id="why">
+    <div class="container why-grid">
+      <div class="why-left reveal">
+        <p class="eyebrow">Why NS Infrastructure</p>
+        <h2>Trusted by Hundreds of Families Across India</h2>
+        <p class="why-text">We combine deep local knowledge with an unwavering commitment to transparency. Every property is legally verified. Every deal is properly documented. Every client is treated like family.</p>
+        <ul class="why-list">
+          <li><span class="check">✔</span> 100% Verified Documentation</li>
+          <li><span class="check">✔</span> Transparent Pricing — No Hidden Charges</li>
+          <li><span class="check">✔</span> Expert Local Market Guidance</li>
+          <li><span class="check">✔</span> End-to-End Legal Support</li>
+          <li><span class="check">✔</span> Quick Registration Assistance</li>
+        </ul>
+        <a href="about.html" class="btn btn-gold">Learn More About Us →</a>
+      </div>
+      <div class="why-right reveal">
+        <div class="why-image"></div>
+        <div class="why-badge"><strong>15+</strong><span>Years of Trust</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="section testimonials-section">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">Testimonials</p>
+        <h2>What Our Clients Say</h2>
+      </div>
+      <div class="testimonials-grid">
+        <article class="testimonial reveal">
+          <span class="quote-mark">“</span>
+          <p>NS Infrastructure made buying our first plot completely stress-free. Clear documentation and honest guidance from day one.</p>
+          <div class="testimonial-author"><span class="avatar">R</span><div><strong>Rahul Sharma</strong><small>Plot Buyer, Bhopal</small></div></div>
+        </article>
+        <article class="testimonial reveal">
+          <span class="quote-mark">“</span>
+          <p>We sold our house within weeks at a fair price. Their market knowledge and professionalism are unmatched.</p>
+          <div class="testimonial-author"><span class="avatar">P</span><div><strong>Priya Verma</strong><small>House Seller, Jabalpur</small></div></div>
+        </article>
+        <article class="testimonial reveal">
+          <span class="quote-mark">“</span>
+          <p>Bought a 3BHK flat through them. Everything was verified and the entire process felt completely secure.</p>
+          <div class="testimonial-author"><span class="avatar">A</span><div><strong>Amit Patel</strong><small>Flat Buyer, Indore</small></div></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <div class="container cta-inner reveal">
+      <div>
+        <h2>Ready to Find Your Dream Property?</h2>
+        <p>Talk to our experts today and get personalized recommendations.</p>
+      </div>
+      <a href="#inquiry" class="btn btn-gold">Get Free Consultation →</a>
+    </div>
+  </section>
+
+  <!-- INQUIRY -->
+  <section class="inquiry-section" id="inquiry">
+    <div class="container inquiry-grid">
+      <div class="inquiry-left reveal">
+        <p class="eyebrow light">Get In Touch</p>
+        <h2>Send Us an Inquiry</h2>
+        <p>Share your requirement and preferred contact details so our team can respond with relevant property information.</p>
+        <div class="contact-quick">
+          <div><span>✉️</span> <a href="mailto:info@nsinfrastructure.com">info@nsinfrastructure.com</a></div>
+        </div>
+      </div>
+      <form id="inquiryForm" class="inquiry-form lead-form reveal">
+        <div class="lead-form-heading">
+          <h3>Tell us what you’re looking for</h3>
+          <p>Share a few details so our property advisor can prepare the right options.</p>
+        </div>
+        <div class="lead-form-section"><span>01</span> Your contact details</div>
+        <label class="lead-field">First name *
+          <input type="text" name="firstName" autocomplete="given-name" maxlength="60" placeholder="e.g. Rahul" required>
+        </label>
+        <label class="lead-field">Last name *
+          <input type="text" name="lastName" autocomplete="family-name" maxlength="60" placeholder="e.g. Sharma" required>
+        </label>
+        <label class="lead-field">Mobile number *
+          <input type="tel" name="phone" autocomplete="tel" inputmode="numeric" pattern="[0-9]{10}" minlength="10" maxlength="10" placeholder="10-digit mobile number" required>
+        </label>
+        <label class="lead-field lead-field-wide">Email address *
+          <input type="email" name="email" autocomplete="email" maxlength="160" placeholder="you@example.com" required>
+        </label>
+
+        <div class="lead-form-section"><span>02</span> Property requirement</div>
+        <label class="lead-field">Property type *
+          <select name="type" required>
+            <option value="">Choose property type</option>
+            <option>Plot</option>
+            <option>House</option>
+            <option>Flat</option>
+            <option>Not sure yet</option>
+          </select>
+        </label>
+        <label class="lead-field">Preferred city or locality *
+          <input type="text" name="location" maxlength="120" placeholder="e.g. Bhopal, Indore" required>
+        </label>
+        <label class="lead-field"><span data-budget-label>Budget range for selected property *</span>
+          <select name="budget" required>
+            <option value="">Choose a budget</option>
+            <option>Under ₹10 lakh</option>
+            <option>₹10–25 lakh</option>
+            <option>₹25–50 lakh</option>
+            <option>₹50 lakh–₹1 crore</option>
+            <option>Above ₹1 crore</option>
+            <option>Flexible</option>
+          </select>
+        </label>
+        <label class="lead-field">Required area (sq ft) *
+          <input type="number" name="size" min="1" max="1000000" step="1" inputmode="numeric" placeholder="e.g. 1200" required>
+        </label>
+        <label class="lead-field">When are you planning? *
+          <select name="timeframe" required>
+            <option value="">Choose a timeframe</option>
+            <option>As soon as possible</option>
+            <option>Within 1–3 months</option>
+            <option>Within 3–6 months</option>
+            <option>Just exploring</option>
+          </select>
+        </label>
+        <label class="lead-field lead-field-wide">Your address *
+          <textarea name="address" autocomplete="street-address" minlength="5" maxlength="300" rows="2" placeholder="House/flat, street, locality, city" required></textarea>
+        </label>
+        <label class="lead-field lead-field-wide">Tell us more about your requirement *
+          <textarea name="message" minlength="10" maxlength="1000" rows="3" placeholder="Share any important details or questions (at least 10 characters)." required></textarea>
+        </label>
+        <label class="lead-consent">
+          <input type="checkbox" name="consent" value="Yes" required>
+          <span>I agree to be contacted about this enquiry. *</span>
+        </label>
+        <button type="submit" class="btn btn-gold lead-submit">Submit Inquiry <span>→</span></button>
+        <p class="lead-form-footnote">Your details are used only to respond to this request.</p>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer" id="contact">
+    <div class="container footer-grid">
+      <div>
+        <a href="index.html" class="logo footer-logo">
+          <span class="logo-mark">NS</span>
+          <span class="logo-text">Infrastructure</span>
+        </a>
+        <p class="footer-about">Premium real estate solutions for plots, houses and flats. Trusted, transparent and reliable since 2010.</p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="properties.html">Properties</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <ul>
+          <li><a href="properties.html?type=Plot">Plots</a></li>
+          <li><a href="properties.html?type=House">Houses</a></li>
+          <li><a href="properties.html?type=Flat">Flats</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul class="contact-list">
+          <li>✉️ <a href="mailto:info@nsinfrastructure.com">info@nsinfrastructure.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">
+        <p>&copy; 2026 NS Infrastructure. All rights reserved.</p>
+        <p>Designed with ❤ for your dream home.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- FLOATING -->
+  <button class="back-to-top" id="backToTop" aria-label="Back to top">↑</button>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="js/firebase-config.js"></script>
+  <script src="js/firebase-store.js"></script>
+  <script src="js/formatters.js"></script>
+  <script src="js/google-sheets-config.js"></script>
+  <script src="js/leads.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/inquiry.js"></script>
+</body>
+</html>

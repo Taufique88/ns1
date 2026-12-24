@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Contact Us - NS Infrastructure</title>
+  <meta name="description" content="Send NS Infrastructure a question about a property listing or share the type of property you are looking for.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header id="siteHeader">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">
+        <span class="logo-mark">NS</span>
+        <span class="logo-text">Infrastructure</span>
+      </a>
+      <nav id="nav">
+        <a href="index.html">Home</a>
+        <a href="properties.html">Properties</a>
+        <a href="about.html">About</a>
+        <a href="contact.html" class="active">Contact</a>
+        <a href="#contact-form" class="btn-nav">Get in Touch</a>
+      </nav>
+      <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-controls="nav" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- PAGE HERO -->
+  <section class="page-hero">
+    <div class="container">
+      <p class="eyebrow light">Contact</p>
+      <h1>Contact Us</h1>
+      <p class="page-hero-sub">
+        Ask about a listing or tell us what kind of property you are looking for.
+      </p>
+    </div>
+  </section>
+
+  <!-- CONTACT FORM + INFO -->
+  <section class="section section-alt" id="contact-form">
+    <div class="container contact-grid">
+
+      <!-- Left: info -->
+      <div class="contact-info reveal">
+        <p class="eyebrow">Get in Touch</p>
+        <h2>Tell us what you need</h2>
+        <p class="why-text">
+          Mention the property type, preferred location, budget and any questions.
+          That gives us useful context for a follow-up.
+        </p>
+
+        <div class="contact-details">
+          <div class="contact-detail">
+            <div class="contact-detail-icon">✉️</div>
+            <div>
+              <h4>Need a direct reply?</h4>
+              <p><a href="mailto:info@nsinfrastructure.com">info@nsinfrastructure.com</a></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: form -->
+      <form id="inquiryForm" class="inquiry-form lead-form reveal">
+        <div class="lead-form-heading">
+          <h3>Let’s find the right property for you</h3>
+          <p>Complete your requirement and our advisor will get back to you.</p>
+        </div>
+        <div class="lead-form-section"><span>01</span> Your contact details</div>
+        <label class="lead-field">First name *
+          <input type="text" name="firstName" autocomplete="given-name" maxlength="60" placeholder="e.g. Rahul" required>
+        </label>
+        <label class="lead-field">Last name *
+          <input type="text" name="lastName" autocomplete="family-name" maxlength="60" placeholder="e.g. Sharma" required>
+        </label>
+        <label class="lead-field">Mobile number *
+          <input type="tel" name="phone" autocomplete="tel" inputmode="numeric" pattern="[0-9]{10}" minlength="10" maxlength="10" placeholder="10-digit mobile number" required>
+        </label>
+        <label class="lead-field lead-field-wide">Email address *
+          <input type="email" name="email" autocomplete="email" maxlength="160" placeholder="you@example.com" required>
+        </label>
+
+        <div class="lead-form-section"><span>02</span> Property requirement</div>
+        <label class="lead-field">Property type *
+          <select name="type" required>
+            <option value="">Choose property type</option>
+            <option>Plot</option>
+            <option>House</option>
+            <option>Flat</option>
+            <option>Not sure yet</option>
+          </select>
+        </label>
+        <label class="lead-field">Preferred city or locality *
+          <input type="text" name="location" maxlength="120" placeholder="e.g. Bhopal, Indore" required>
+        </label>
+        <label class="lead-field"><span data-budget-label>Budget range for selected property *</span>
+          <select name="budget" required>
+            <option value="">Choose a budget</option>
+            <option>Under ₹10 lakh</option>
+            <option>₹10–25 lakh</option>
+            <option>₹25–50 lakh</option>
+            <option>₹50 lakh–₹1 crore</option>
+            <option>Above ₹1 crore</option>
+            <option>Flexible</option>
+          </select>
+        </label>
+        <label class="lead-field">Required area (sq ft) *
+          <input type="number" name="size" min="1" max="1000000" step="1" inputmode="numeric" placeholder="e.g. 1200" required>
+        </label>
+        <label class="lead-field">When are you planning? *
+          <select name="timeframe" required>
+            <option value="">Choose a timeframe</option>
+            <option>As soon as possible</option>
+            <option>Within 1–3 months</option>
+            <option>Within 3–6 months</option>
+            <option>Just exploring</option>
+          </select>
+        </label>
+        <label class="lead-field lead-field-wide">Your address *
+          <textarea name="address" autocomplete="street-address" minlength="5" maxlength="300" rows="2" placeholder="House/flat, street, locality, city" required></textarea>
+        </label>
+        <label class="lead-field lead-field-wide">Tell us more about your requirement *
+          <textarea name="message" minlength="10" maxlength="1000" rows="3" placeholder="Share any important details or questions (at least 10 characters)." required></textarea>
+        </label>
+        <label class="lead-consent">
+          <input type="checkbox" name="consent" value="Yes" required>
+          <span>I agree to be contacted about this enquiry. *</span>
+        </label>
+        <button type="submit" class="btn btn-gold lead-submit">Get my property recommendations <span>→</span></button>
+        <p class="lead-form-footnote">Your details are used only to respond to this request.</p>
+      </form>
+
+    </div>
+  </section>
+
+  <!-- BEFORE YOU ENQUIRE -->
+  <section class="section" style="padding-top: clamp(40px, 6vw, 70px);">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">A useful enquiry</p>
+        <h2>What to include</h2>
+        <p class="subtitle">A little detail helps us understand what you want to compare.</p>
+      </div>
+      <div class="about-check-grid">
+        <div><strong>Property type</strong><p>Plot, house or flat.</p></div>
+        <div><strong>Location</strong><p>The city or locality you prefer.</p></div>
+        <div><strong>Budget and area</strong><p>Your approximate range and required size.</p></div>
+        <div><strong>Your questions</strong><p>Anything you want clarified before a visit.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">Common Questions</p>
+        <h2>Frequently Asked Questions</h2>
+        <p class="subtitle">Quick answers to what most clients want to know.</p>
+      </div>
+
+      <div class="faq-list">
+        <details class="faq-item reveal">
+          <summary>
+            <span>How do I know the property documents are genuine?</span>
+            <span class="faq-icon">+</span>
+          </summary>
+          <div class="faq-answer">
+            <p>Ask which ownership and approval papers are available, and have an independent lawyer or qualified local professional review them. Do not rely on a listing description as legal verification.</p>
+          </div>
+        </details>
+
+        <details class="faq-item reveal">
+          <summary>
+            <span>Do you charge buyers any fee?</span>
+            <span class="faq-icon">+</span>
+          </summary>
+          <div class="faq-answer">
+            <p>Ask for the complete cost in writing, including any brokerage, service charge, taxes or registration costs that apply. Confirm the terms before signing or paying.</p>
+          </div>
+        </details>
+
+        <details class="faq-item reveal">
+          <summary>
+            <span>Can you help with the loan and registration process?</span>
+            <span class="faq-icon">+</span>
+          </summary>
+          <div class="faq-answer">
+            <p>Support can depend on the property and transaction. Ask what help is available, and confirm any professional or financial advice with the relevant provider.</p>
+          </div>
+        </details>
+
+        <details class="faq-item reveal">
+          <summary>
+            <span>How long does the entire process take?</span>
+            <span class="faq-icon">+</span>
+          </summary>
+          <div class="faq-answer">
+            <p>Timing varies with the documents, parties involved and financing. Confirm the expected steps and dates for the specific property before making plans.</p>
+          </div>
+        </details>
+
+        <details class="faq-item reveal">
+          <summary>
+            <span>Do you offer properties outside Madhya Pradesh?</span>
+            <span class="faq-icon">+</span>
+          </summary>
+          <div class="faq-answer">
+            <p>Check the locations shown on the listings page or mention your preferred area in the enquiry form.</p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <div class="container cta-inner reveal">
+      <div>
+        <h2>Still have a question?</h2>
+        <p>Send it through the enquiry form and include the listing you are asking about.</p>
+      </div>
+      <a href="#contact-form" class="btn btn-gold">Go to the form</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <a href="index.html" class="logo footer-logo">
+          <span class="logo-mark">NS</span>
+          <span class="logo-text">Infrastructure</span>
+        </a>
+        <p class="footer-about">Browse property listings and send an enquiry about the details you need to confirm.</p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="properties.html">Properties</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <ul>
+          <li><a href="properties.html?type=Plot">Plots</a></li>
+          <li><a href="properties.html?type=House">Houses</a></li>
+          <li><a href="properties.html?type=Flat">Flats</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul class="contact-list">
+          <li>✉️ <a href="mailto:info@nsinfrastructure.com">info@nsinfrastructure.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">
+        <p>&copy; 2026 NS Infrastructure. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-to-top" id="backToTop" aria-label="Back to top">↑</button>
+  <script src="js/google-sheets-config.js"></script>
+  <script src="js/leads.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/inquiry.js"></script>
+</body>
+</html>

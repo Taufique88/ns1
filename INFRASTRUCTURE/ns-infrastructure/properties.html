@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Properties - NS Infrastructure</title>
+  <meta name="description" content="Browse plot, house and flat listings and confirm current details before arranging a visit.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header id="siteHeader">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">
+        <span class="logo-mark">NS</span>
+        <span class="logo-text">Infrastructure</span>
+      </a>
+      <nav id="nav">
+        <a href="index.html">Home</a>
+        <a href="properties.html" class="active">Properties</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="contact.html" class="btn-nav">Get in Touch</a>
+      </nav>
+      <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-controls="nav" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- PAGE HERO -->
+  <section class="page-hero">
+    <div class="container">
+      <p class="eyebrow light">Property listings</p>
+      <h1 id="listTitle">Available Properties</h1>
+      <p class="page-hero-sub" id="listSubtitle">Compare the listed details, then ask us to confirm current availability and price.</p>
+    </div>
+  </section>
+
+  <!-- FILTER + LISTINGS -->
+  <section class="section" style="padding-top: clamp(30px, 5vw, 50px);">
+    <div class="container">
+
+      <div class="filter-tabs" id="filterBar">
+        <button class="filter-tab active" data-type="all">
+          <span class="filter-icon">All</span>
+          <span class="filter-label">All</span>
+          <span class="filter-count" data-count-for="all">0</span>
+        </button>
+        <button class="filter-tab" data-type="Plot">
+          <span class="filter-icon">📐</span>
+          <span class="filter-label">Plots</span>
+          <span class="filter-count" data-count-for="Plot">0</span>
+        </button>
+        <button class="filter-tab" data-type="House">
+          <span class="filter-icon">🏠</span>
+          <span class="filter-label">Houses</span>
+          <span class="filter-count" data-count-for="House">0</span>
+        </button>
+        <button class="filter-tab" data-type="Flat">
+          <span class="filter-icon">🏢</span>
+          <span class="filter-label">Flats</span>
+          <span class="filter-count" data-count-for="Flat">0</span>
+        </button>
+      </div>
+
+      <p class="listing-info" id="listingInfo"></p>
+
+      <div id="propertyList" class="properties-grid"></div>
+
+      <div id="emptyState" class="empty-state" style="display:none;">
+        <div class="empty-icon">🔍</div>
+        <h3>No listings available</h3>
+        <p>There are no current listings to display. Contact us with your requirements.</p>
+        <a href="contact.html" class="btn btn-gold">Contact Us</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <div class="container cta-inner">
+      <div>
+        <h2>Looking for something else?</h2>
+        <p>Send your preferred location, property type and budget in an enquiry.</p>
+      </div>
+      <a href="contact.html" class="btn btn-gold">Get in Touch →</a>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-bottom" style="border-top: none;">
+      <div class="container">
+        <p>&copy; 2026 NS Infrastructure. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========== CALLBACK MODAL ========== -->
+  <div class="modal-overlay" id="callbackModal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="modalClose" aria-label="Close">×</button>
+
+      <div class="modal-header">
+        <p class="eyebrow">Request Callback</p>
+        <h2 id="modalTitle">Get a Call Back</h2>
+        <p class="modal-sub">Leave your details and choose a suitable time to discuss this listing.</p>
+      </div>
+
+      <div class="modal-property" id="modalProperty">
+        <div class="modal-property-img" id="modalPropertyImg"></div>
+        <div class="modal-property-info">
+          <span class="modal-property-tag" id="modalPropertyTag">Plot</span>
+          <h3 id="modalPropertyTitle">Property Title</h3>
+          <p id="modalPropertyLocation">📍 Location</p>
+          <p class="modal-property-price" id="modalPropertyPrice">₹ 0</p>
+        </div>
+      </div>
+
+      <form id="callbackForm" class="modal-form">
+        <input type="hidden" name="property" id="callbackProperty">
+        <input type="hidden" name="type" id="callbackPropertyType">
+        <input type="hidden" name="location" id="callbackLocation">
+        <input type="hidden" name="budget" id="callbackBudget">
+        <input type="hidden" name="size" id="callbackSize">
+        <label class="lead-field">First name *
+          <input type="text" name="firstName" autocomplete="given-name" maxlength="60" placeholder="e.g. Rahul" required>
+        </label>
+        <label class="lead-field">Last name *
+          <input type="text" name="lastName" autocomplete="family-name" maxlength="60" placeholder="e.g. Sharma" required>
+        </label>
+        <label class="lead-field">Mobile number *
+          <input type="tel" name="phone" autocomplete="tel" inputmode="numeric" pattern="[0-9]{10}" minlength="10" maxlength="10" placeholder="10-digit mobile number" required>
+        </label>
+        <label class="lead-field">Email address *
+          <input type="email" name="email" autocomplete="email" maxlength="160" placeholder="you@example.com" required>
+        </label>
+        <label class="lead-field">Best time to call *
+          <select name="bestTime" required>
+            <option value="">Choose a time</option>
+            <option>Morning (9 AM–12 PM)</option>
+            <option>Afternoon (12 PM–4 PM)</option>
+            <option>Evening (4 PM–7 PM)</option>
+          </select>
+        </label>
+        <label class="lead-field lead-field-wide">Anything else we should know? *
+          <textarea name="message" minlength="10" maxlength="1000" rows="3" placeholder="Add any questions or requirements (at least 10 characters)." required></textarea>
+        </label>
+        <label class="lead-consent lead-field-wide">
+          <input type="checkbox" name="consent" value="Yes" required>
+          <span>I agree to be contacted about this property. *</span>
+        </label>
+        <button type="submit" class="btn btn-gold modal-submit lead-field-wide">Request my callback <span>→</span></button>
+        <p class="modal-note lead-field-wide">Your details are used only to respond to this request.</p>
+      </form>
+
+      <div class="modal-success" id="modalSuccess" style="display:none;">
+        <div class="success-icon">✓</div>
+        <h3>Thank You!</h3>
+        <p>Your callback request was submitted. Keep a note of the property you enquired about.</p>
+        <button class="btn btn-navy" id="modalSuccessClose">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <button class="back-to-top" id="backToTop" aria-label="Back to top">↑</button>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="js/firebase-config.js"></script>
+  <script src="js/firebase-store.js"></script>
+  <script src="js/formatters.js"></script>
+  <script src="js/google-sheets-config.js"></script>
+  <script src="js/leads.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/properties.js"></script>
+</body>
+</html>
